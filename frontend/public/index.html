@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Full Stack Application</title>
+</head>
+<body>
+    <h1>Docker Full Stack Application</h1>
+
+    <form id="myForm">
+        <input type="text" id="name"
+               placeholder="Enter your name" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+        document.getElementById("myForm")
+        .addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            const response = await fetch("/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({name})
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerText =
+                data.message || data.error;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+services:
+
+  frontend:
+    build: ./frontend
+    image: my-frontend:v1
+    container_name: frontend-container
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    image: my-backend:v1
+    container_name: backend-container
+    ports:
+      - "5000:5000"
